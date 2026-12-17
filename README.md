@@ -19,8 +19,9 @@ python3 main.py
 ```
 
 This writes the recipe as UTF-8 text to `/output/entry.txt`, creating the
-output directory if needed. The program validates that the entry is between
-1 and 800 characters before writing.
+output directory if needed. Before writing, the program checks that the
+entry is a non-blank string of 1 to 800 characters, so an accidental edit
+that breaks the bounty limit fails loudly instead of submitting bad output.
 
 ## License
 

@@ -23,7 +23,14 @@ MAX_CHARS = 800
 
 
 def write_entry(path: Path = OUTPUT_PATH, text: str = ENTRY_TEXT) -> Path:
-    """Validate the entry length and write it to ``path`` as UTF-8."""
+    """Validate the entry and write it to ``path`` as UTF-8.
+
+    The text must be a non-blank string of 1 to 800 characters, matching
+    the bounty limit. Parent directories are created as needed so the
+    default ``/output/entry.txt`` works in a fresh container.
+    """
+    if not isinstance(text, str) or not text.strip():
+        raise ValueError("Entry must be a non-blank string.")
     if not 1 <= len(text) <= MAX_CHARS:
         raise ValueError(
             f"Entry must be between 1 and {MAX_CHARS} characters; got {len(text)}."
